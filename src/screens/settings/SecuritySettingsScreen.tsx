@@ -3,7 +3,7 @@
  * Security settings including biometrics, auto-lock, etc.
  */
 
-import React, { useCallback, useState } from 'react';
+import React, { useCallback } from 'react';
 import { View, ScrollView, Pressable, StyleSheet, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import {
@@ -157,10 +157,6 @@ export const SecuritySettingsScreen: React.FC = () => {
     setAutoLock,
   } = useSettingsStore();
 
-  // Local state
-  const [hideBalance, setHideBalance] = useState(false);
-  const [screenshotProtection, setScreenshotProtection] = useState(false);
-
   // Get timeout label
   const getTimeoutLabel = (timeout: number): string => {
     const option = AUTO_LOCK_TIMEOUTS.find((t) => t.value === timeout);
@@ -168,32 +164,26 @@ export const SecuritySettingsScreen: React.FC = () => {
   };
 
   // Handlers
+  const handlePlanned = useCallback(
+    (feature: string) => {
+      toast.info(`${feature} is planned`);
+    },
+    [toast]
+  );
+
   const handleToggleBiometric = useCallback(() => {
-    if (!biometricEnabled) {
-      // Would typically check biometric availability first
-      Alert.alert(
-        'Enable Biometric Lock',
-        'Use fingerprint or face recognition to unlock the app?',
-        [
-          { text: 'Cancel', style: 'cancel' },
-          {
-            text: 'Enable',
-            onPress: () => {
-              setBiometricEnabled(true, 'fingerprint');
-              toast.success('Biometric lock enabled');
-            },
-          },
-        ]
-      );
-    } else {
+    if (biometricEnabled) {
       setBiometricEnabled(false);
-      toast.info('Biometric lock disabled');
     }
-  }, [biometricEnabled, setBiometricEnabled, toast]);
+    handlePlanned('Biometric lock');
+  }, [biometricEnabled, setBiometricEnabled, handlePlanned]);
 
   const handleToggleAutoLock = useCallback(() => {
-    setAutoLock(!autoLockEnabled, autoLockTimeout);
-  }, [autoLockEnabled, autoLockTimeout, setAutoLock]);
+    if (autoLockEnabled) {
+      setAutoLock(false, autoLockTimeout);
+    }
+    handlePlanned('Auto-lock');
+  }, [autoLockEnabled, autoLockTimeout, setAutoLock, handlePlanned]);
 
   const handleSelectTimeout = useCallback(() => {
     Alert.alert(
@@ -205,14 +195,6 @@ export const SecuritySettingsScreen: React.FC = () => {
       }))
     );
   }, [autoLockEnabled, setAutoLock]);
-
-  const handleSetupPin = useCallback(() => {
-    toast.info('PIN setup coming soon');
-  }, [toast]);
-
-  const handleChangePin = useCallback(() => {
-    toast.info('Change PIN coming soon');
-  }, [toast]);
 
   return (
     <ScreenContainer>
@@ -241,7 +223,7 @@ export const SecuritySettingsScreen: React.FC = () => {
               icon={IconKey}
               title="PIN Lock"
               value="Not set"
-              onPress={handleSetupPin}
+              onPress={() => handlePlanned('PIN lock')}
             />
           </Card>
         </View>
@@ -280,16 +262,16 @@ export const SecuritySettingsScreen: React.FC = () => {
               icon={IconEye}
               title="Hide Balance"
               subtitle="Mask balances on home screen"
-              value={hideBalance}
-              onToggle={() => setHideBalance(!hideBalance)}
+              value={false}
+              onToggle={() => handlePlanned('Hide balance')}
             />
             <View style={[styles.divider, { backgroundColor: colors.border }]} />
             <ToggleRow
               icon={IconCamera}
               title="Screenshot Protection"
               subtitle="Prevent screenshots in the app"
-              value={screenshotProtection}
-              onToggle={() => setScreenshotProtection(!screenshotProtection)}
+              value={false}
+              onToggle={() => handlePlanned('Screenshot protection')}
             />
           </Card>
         </View>
@@ -299,7 +281,7 @@ export const SecuritySettingsScreen: React.FC = () => {
           <View style={styles.infoRow}>
             <IconShieldLock size={16} color={colors.textMuted} strokeWidth={1.5} />
             <Text variant="caption" color="muted" style={styles.infoText}>
-              Your data is stored securely on your device. Enable biometric or PIN lock for additional security.
+              Your data stays on your device. App lock is planned, so keep a screen lock on your phone.
             </Text>
           </View>
         </Card>
