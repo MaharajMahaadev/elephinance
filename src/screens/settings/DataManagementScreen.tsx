@@ -3,8 +3,8 @@
  * Export, import, and backup data management
  */
 
-import React, { useCallback, useState } from 'react';
-import { View, ScrollView, Pressable, StyleSheet, Alert } from 'react-native';
+import React, { useCallback } from 'react';
+import { View, ScrollView, Pressable, StyleSheet } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import {
   IconFileSpreadsheet,
@@ -98,102 +98,20 @@ export const DataManagementScreen: React.FC = () => {
   const subscriptionCount = getAllSubscriptions().length;
   const accountCount = getAllAccounts().length;
 
-  // State
-  const [isExporting, setIsExporting] = useState(false);
-  const [isImporting, setIsImporting] = useState(false);
-
   // Handlers
-  const handleExportCSV = useCallback(async () => {
-    setIsExporting(true);
-    try {
-      // Simulate export delay
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      toast.success('Data exported as CSV');
-    } catch (error) {
-      toast.error('Export failed');
-    } finally {
-      setIsExporting(false);
-    }
-  }, [toast]);
-
-  const handleExportJSON = useCallback(async () => {
-    setIsExporting(true);
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      toast.success('Data exported as JSON');
-    } catch (error) {
-      toast.error('Export failed');
-    } finally {
-      setIsExporting(false);
-    }
-  }, [toast]);
-
-  const handleImport = useCallback(() => {
-    Alert.alert(
-      'Import Data',
-      'Select a backup file to restore your data. This will merge with existing data.',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Select File',
-          onPress: async () => {
-            setIsImporting(true);
-            try {
-              await new Promise((resolve) => setTimeout(resolve, 1500));
-              toast.success('Data imported successfully');
-            } catch (error) {
-              toast.error('Import failed');
-            } finally {
-              setIsImporting(false);
-            }
-          },
-        },
-      ]
-    );
-  }, [toast]);
-
-  const handleBackup = useCallback(async () => {
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      toast.success('Backup created');
-    } catch (error) {
-      toast.error('Backup failed');
-    }
-  }, [toast]);
+  const handlePlanned = useCallback(
+    (feature: string) => {
+      toast.info(`${feature} is planned`);
+    },
+    [toast]
+  );
 
   const handleToggleCloudSync = useCallback(() => {
     if (cloudSyncEnabled) {
-      Alert.alert(
-        'Disable Cloud Sync',
-        'Your data will no longer be synced to the cloud. Local data will be preserved.',
-        [
-          { text: 'Cancel', style: 'cancel' },
-          {
-            text: 'Disable',
-            onPress: () => {
-              setCloudSyncEnabled(false);
-              toast.info('Cloud sync disabled');
-            },
-          },
-        ]
-      );
-    } else {
-      Alert.alert(
-        'Enable Cloud Sync',
-        'Your data will be securely synced to the cloud. You can access it from any device.',
-        [
-          { text: 'Cancel', style: 'cancel' },
-          {
-            text: 'Enable',
-            onPress: () => {
-              setCloudSyncEnabled(true);
-              toast.success('Cloud sync enabled');
-            },
-          },
-        ]
-      );
+      setCloudSyncEnabled(false);
     }
-  }, [cloudSyncEnabled, setCloudSyncEnabled, toast]);
+    handlePlanned('Cloud sync');
+  }, [cloudSyncEnabled, setCloudSyncEnabled, handlePlanned]);
 
   const lastSyncLabel = lastSyncAt
     ? new Date(lastSyncAt).toLocaleString()
@@ -251,16 +169,14 @@ export const DataManagementScreen: React.FC = () => {
               icon={IconFileSpreadsheet}
               title="Export as CSV"
               subtitle="Excel-compatible spreadsheet"
-              onPress={handleExportCSV}
-              disabled={isExporting}
+              onPress={() => handlePlanned('CSV export')}
             />
             <View style={[styles.divider, { backgroundColor: colors.border }]} />
             <ActionRow
               icon={IconFileText}
               title="Export as JSON"
               subtitle="Full data backup"
-              onPress={handleExportJSON}
-              disabled={isExporting}
+              onPress={() => handlePlanned('JSON export')}
             />
           </Card>
         </View>
@@ -275,8 +191,7 @@ export const DataManagementScreen: React.FC = () => {
               icon={IconDownload}
               title="Import from Backup"
               subtitle="Restore from JSON backup"
-              onPress={handleImport}
-              disabled={isImporting}
+              onPress={() => handlePlanned('Import')}
             />
           </Card>
         </View>
@@ -291,7 +206,7 @@ export const DataManagementScreen: React.FC = () => {
               icon={IconDeviceFloppy}
               title="Create Backup"
               subtitle="Save a local backup"
-              onPress={handleBackup}
+              onPress={() => handlePlanned('Backup')}
             />
           </Card>
         </View>
@@ -338,7 +253,7 @@ export const DataManagementScreen: React.FC = () => {
           <View style={styles.infoRow}>
             <IconBulb size={16} color={colors.textMuted} strokeWidth={1.5} />
             <Text variant="caption" color="muted" style={styles.infoText}>
-              Regular backups help protect your financial data. We recommend exporting a backup at least once a month.
+              Your data is stored only on this device. Export, backup and sync are planned.
             </Text>
           </View>
         </Card>
