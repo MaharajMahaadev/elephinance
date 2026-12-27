@@ -18,63 +18,41 @@ import { Header } from '../../components/layout/Header';
 
 const PRIVACY_SECTIONS = [
   {
-    title: 'Information We Collect',
-    content: `Elephinance collects the following information:
+    title: 'What the App Stores',
+    content: `Elephinance stores what you enter and choose in the app:
 
-• Financial data you enter (expenses, income, subscriptions, accounts)
+• Expenses, income, subscriptions and accounts
 • App preferences and settings
-• Device information for crash reporting
 
-All financial data is stored locally on your device by default. If you enable cloud sync, your data is encrypted and stored securely on our servers.`,
+We don't collect any of it.`,
   },
   {
-    title: 'How We Use Your Information',
-    content: `Your information is used to:
+    title: 'Where Your Data Is Kept',
+    content: `Your data stays in the app's private storage on your device:
 
-• Provide expense tracking and financial management features
-• Generate reports and analytics about your spending
-• Sync your data across devices (if enabled)
-• Improve app performance and fix bugs
-
-We never sell your personal information to third parties.`,
+• Accounts, cloud sync and backup are not available yet
+• The app does not encrypt the data itself, so protect your device with a screen lock
+• Uninstalling the app or losing your device means losing the data`,
   },
   {
-    title: 'Data Storage & Security',
-    content: `Your data security is our priority:
-
-• All data is stored locally on your device by default
-• Cloud sync uses end-to-end encryption
-• We use industry-standard security practices
-• You can export or delete your data at any time
-
-We do not have access to your unencrypted financial data.`,
+    title: 'How Your Data Is Used',
+    content: `Your data is used only on your device, to show your transactions, subscriptions, totals and charts. It is never sold or shared.`,
   },
   {
     title: 'Third-Party Services',
-    content: `Elephinance may use the following third-party services:
+    content: `Elephinance uses no analytics, advertising or crash reporting services.
 
-• Analytics services for app improvement (anonymized)
-• Cloud storage providers for sync features
-• Crash reporting services
-
-These services have their own privacy policies and we recommend reviewing them.`,
+If you open a subscription's website from the app, it opens in your browser and that site's own privacy policy applies.`,
   },
   {
-    title: 'Your Rights',
-    content: `You have the right to:
-
-• Access all data stored about you
-• Export your data in standard formats
-• Delete your data permanently
-• Opt out of analytics collection
-• Disable cloud sync at any time`,
+    title: 'Your Choices',
+    content: `You can edit or delete individual entries at any time, or remove everything with Delete All Data in the menu.`,
   },
   {
     title: 'Changes to This Policy',
     content: `We may update this privacy policy from time to time. We will notify you of any changes by:
 
 • Updating the "Last updated" date
-• Sending an in-app notification for significant changes
 
 Continued use of the app after changes constitutes acceptance of the updated policy.`,
   },
@@ -98,13 +76,13 @@ export const PrivacyPolicyScreen: React.FC = () => {
       >
         {/* Last Updated */}
         <Text variant="caption" color="muted" style={styles.lastUpdated}>
-          Last updated: February 21, 2026
+          Last updated: December 27, 2026
         </Text>
 
         {/* Introduction */}
         <Card style={styles.introCard}>
           <Text variant="body">
-            At Elephinance, we take your privacy seriously. This policy explains how we collect, use, and protect your information when you use our app.
+            At Elephinance, we take your privacy seriously. This policy explains what the app stores and where it is kept.
           </Text>
         </Card>
 

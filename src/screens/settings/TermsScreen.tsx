@@ -39,7 +39,7 @@ The App is designed for personal use and does not provide financial, investment,
     content: `As a user of Elephinance, you agree to:
 
 • Provide accurate information when using the App
-• Maintain the security of your device and any app locks
+• Maintain the security of your device
 • Not use the App for any illegal purposes
 • Not attempt to reverse engineer or modify the App
 • Take responsibility for all data you enter into the App
@@ -48,9 +48,9 @@ You are solely responsible for any decisions made based on information in the Ap
   },
   {
     title: '4. Data and Privacy',
-    content: `Your use of the App is also governed by our Privacy Policy. By using the App, you consent to the collection and use of information as described in the Privacy Policy.
+    content: `Your use of the App is also governed by our Privacy Policy. By using the App, you agree to your data being stored as described in the Privacy Policy.
 
-We recommend backing up your data regularly using the export feature.`,
+Your data is kept only on your device and is not backed up.`,
   },
   {
     title: '5. Intellectual Property',
@@ -114,7 +114,7 @@ export const TermsScreen: React.FC = () => {
       >
         {/* Last Updated */}
         <Text variant="caption" color="muted" style={styles.lastUpdated}>
-          Last updated: February 21, 2026
+          Last updated: December 27, 2026
         </Text>
 
         {/* Introduction */}
