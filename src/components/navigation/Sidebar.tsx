@@ -36,7 +36,9 @@ import { Divider } from '../ui/Divider';
 import { useSettingsStore } from '../../store/slices/settings/useSettingsStore';
 import { useAccountStore } from '../../store/slices/accounts/useAccountStore';
 import { useExpenseStore } from '../../store/slices/expenses/useExpenseStore';
+import { useIncomeStore } from '../../store/slices/income/useIncomeStore';
 import { useSubscriptionStore } from '../../store/slices/subscriptions/useSubscriptionStore';
+import { useBillStore } from '../../store/slices/bills/useBillStore';
 import { useToast } from '../feedback/ToastProvider';
 import type { RootStackParamList } from '../../navigation/types';
 
@@ -77,7 +79,9 @@ export const Sidebar: React.FC<DrawerContentComponentProps> = ({ navigation: dra
   const { theme, currency, lastSyncAt, cloudSyncEnabled } = useSettingsStore();
   const { reset: resetAccounts } = useAccountStore();
   const { reset: resetExpenses } = useExpenseStore();
+  const { reset: resetIncome } = useIncomeStore();
   const { reset: resetSubscriptions } = useSubscriptionStore();
+  const { reset: resetBills } = useBillStore();
   const { resetSettings } = useSettingsStore();
 
   // Theme label
@@ -107,7 +111,7 @@ export const Sidebar: React.FC<DrawerContentComponentProps> = ({ navigation: dra
     drawerNav.closeDrawer();
     Alert.alert(
       'Delete All Data',
-      'This will permanently delete all your expenses, subscriptions, accounts, and settings. This action cannot be undone.',
+      'This will permanently delete all your expenses, income, subscriptions, bills, accounts, and settings. This action cannot be undone.',
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -124,7 +128,9 @@ export const Sidebar: React.FC<DrawerContentComponentProps> = ({ navigation: dra
                   style: 'destructive',
                   onPress: () => {
                     resetExpenses();
+                    resetIncome();
                     resetSubscriptions();
+                    resetBills();
                     resetAccounts();
                     resetSettings();
                     toast.success('All data deleted');
@@ -136,7 +142,7 @@ export const Sidebar: React.FC<DrawerContentComponentProps> = ({ navigation: dra
         },
       ]
     );
-  }, [drawerNav, resetExpenses, resetSubscriptions, resetAccounts, resetSettings, toast]);
+  }, [drawerNav, resetExpenses, resetIncome, resetSubscriptions, resetBills, resetAccounts, resetSettings, toast]);
 
   // Menu configuration
   const menuSections: MenuSectionConfig[] = [
