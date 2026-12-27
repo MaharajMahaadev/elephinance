@@ -161,7 +161,6 @@ export const ExportReportScreen: React.FC = () => {
   const [selectedFormat, setSelectedFormat] = useState<ExportFormat>('pdf');
   const [selectedReport, setSelectedReport] = useState<ReportType>('summary');
   const [selectedPeriod, setSelectedPeriod] = useState<TimePeriod>('month');
-  const [isExporting, setIsExporting] = useState(false);
 
   // Store data
   const getExpenseStats = useExpenseStore((state) => state.getExpenseStats);
@@ -188,31 +187,11 @@ export const ExportReportScreen: React.FC = () => {
     return all.filter((exp) => exp.date >= start && exp.date <= end);
   }, [getAllExpenses, start, end]);
 
-  const handleExport = async () => {
-    setIsExporting(true);
-
-    try {
-      // Simulate export process
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-
-      // In a real app, this would:
-      // 1. Generate the report data
-      // 2. Create the file in the selected format
-      // 3. Save or share the file
-
-      Alert.alert(
-        'Export Complete',
-        `Your ${selectedReport} report has been exported as ${selectedFormat.toUpperCase()}.`,
-        [
-          { text: 'Share', onPress: () => {} },
-          { text: 'Done', style: 'cancel' },
-        ]
-      );
-    } catch (error) {
-      Alert.alert('Export Failed', 'There was an error exporting your report. Please try again.');
-    } finally {
-      setIsExporting(false);
-    }
+  const handleExport = () => {
+    Alert.alert(
+      'Export is planned',
+      `The preview shows what the ${selectedFormat.toUpperCase()} report will include.`
+    );
   };
 
   return (
@@ -417,10 +396,9 @@ export const ExportReportScreen: React.FC = () => {
           size="lg"
           fullWidth
           onPress={handleExport}
-          loading={isExporting}
           disabled={expenses.length === 0}
         >
-          {isExporting ? 'Exporting...' : `Export ${selectedFormat.toUpperCase()}`}
+          {`Export ${selectedFormat.toUpperCase()}`}
         </Button>
         {expenses.length === 0 && (
           <Text variant="caption" color="muted" align="center" style={styles.noDataText}>

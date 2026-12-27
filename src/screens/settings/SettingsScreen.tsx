@@ -33,7 +33,9 @@ import { Header } from '../../components/layout/Header';
 import { useSettingsStore } from '../../store/slices/settings/useSettingsStore';
 import { useAccountStore } from '../../store/slices/accounts/useAccountStore';
 import { useExpenseStore } from '../../store/slices/expenses/useExpenseStore';
+import { useIncomeStore } from '../../store/slices/income/useIncomeStore';
 import { useSubscriptionStore } from '../../store/slices/subscriptions/useSubscriptionStore';
+import { useBillStore } from '../../store/slices/bills/useBillStore';
 import { useToast } from '../../components/feedback/ToastProvider';
 import type { SettingsStackParamList } from '../../navigation/types';
 
@@ -150,7 +152,9 @@ export const SettingsScreen: React.FC = () => {
   const { theme, currency, currencySymbol, lastSyncAt, cloudSyncEnabled } = useSettingsStore();
   const { reset: resetAccounts } = useAccountStore();
   const { reset: resetExpenses } = useExpenseStore();
+  const { reset: resetIncome } = useIncomeStore();
   const { reset: resetSubscriptions } = useSubscriptionStore();
+  const { reset: resetBills } = useBillStore();
   const { resetSettings } = useSettingsStore();
 
   // Theme label
@@ -173,7 +177,7 @@ export const SettingsScreen: React.FC = () => {
   const handleDeleteAllData = useCallback(() => {
     Alert.alert(
       'Delete All Data',
-      'This will permanently delete all your expenses, subscriptions, accounts, and settings. This action cannot be undone.',
+      'This will permanently delete all your expenses, income, subscriptions, bills, accounts, and settings. This action cannot be undone.',
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -190,7 +194,9 @@ export const SettingsScreen: React.FC = () => {
                   style: 'destructive',
                   onPress: () => {
                     resetExpenses();
+                    resetIncome();
                     resetSubscriptions();
+                    resetBills();
                     resetAccounts();
                     resetSettings();
                     toast.success('All data deleted');
@@ -202,7 +208,7 @@ export const SettingsScreen: React.FC = () => {
         },
       ]
     );
-  }, [resetExpenses, resetSubscriptions, resetAccounts, resetSettings, toast]);
+  }, [resetExpenses, resetIncome, resetSubscriptions, resetBills, resetAccounts, resetSettings, toast]);
 
   return (
     <ScreenContainer>

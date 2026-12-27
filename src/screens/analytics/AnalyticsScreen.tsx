@@ -271,15 +271,15 @@ export const AnalyticsScreen: React.FC = () => {
   };
 
   const handleExport = () => {
-    navigation.navigate('ExportReportScreen' as never);
+    navigation.navigate('ExportReport' as never);
   };
 
   const handleViewTrends = () => {
-    navigation.navigate('TrendReportScreen' as never);
+    navigation.navigate('TrendReport' as never);
   };
 
   const handleViewComparison = () => {
-    navigation.navigate('ComparisonScreen' as never);
+    navigation.navigate('Comparison' as never);
   };
 
   return (
