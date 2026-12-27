@@ -161,7 +161,7 @@ export const NotificationSettingsScreen: React.FC = () => {
   // Handlers
   const handleToggleNotifications = useCallback(() => {
     setNotificationsEnabled(!notificationsEnabled);
-    toast.info(notificationsEnabled ? 'Notifications disabled' : 'Notifications enabled');
+    toast.info(notificationsEnabled ? 'Notifications disabled' : 'Reminders are planned');
   }, [notificationsEnabled, setNotificationsEnabled, toast]);
 
   const handleReminderTimePress = useCallback(() => {
@@ -262,7 +262,7 @@ export const NotificationSettingsScreen: React.FC = () => {
           <View style={styles.infoRow}>
             <IconInfoCircle size={16} color={colors.primary} strokeWidth={1.5} />
             <Text variant="caption" style={styles.infoText}>
-              Tip: Keep notifications enabled to stay on top of your finances and never miss a bill or subscription renewal.
+              Reminders are planned. The app doesn't send notifications yet.
             </Text>
           </View>
         </Card>
