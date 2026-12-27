@@ -35,7 +35,7 @@ Amounts default to Indian rupees.
 | `src/components` | reusable UI, forms, charts and feature components |
 | `src/screens` | home, expenses, subscriptions, analytics and settings |
 | `src/navigation` | navigators, routes and lazy-loaded screens |
-| `docs` | the original project plans |
+| `docs` | project plans and the [roadmap](docs/ROADMAP.md) |
 
 Each store has its own selectors, so a screen re-renders only when the data it reads changes. The
 app waits for saved data to load before it shows the first screen.
